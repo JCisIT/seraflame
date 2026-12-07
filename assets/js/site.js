@@ -106,4 +106,89 @@
       }
     });
   }
+
+  // Videos page (privacy-enhanced click-to-play YouTube embeds from assets/data/videos.json).
+  const videosGrid = document.getElementById('videos-grid');
+  const shortsGrid = document.getElementById('shorts-grid');
+  const featuredSlot = document.getElementById('featured-slot');
+  if (videosGrid && shortsGrid && featuredSlot) {
+    const makeCard = (item, isShort) => {
+      const card = document.createElement('article');
+      card.className = isShort ? 'vcard short' : 'vcard';
+
+      const frame = document.createElement('div');
+      frame.className = 'vframe';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vthumb-btn';
+      btn.setAttribute('aria-label', `Play ${item.title}`);
+
+      const img = document.createElement('img');
+      img.src = `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`;
+      img.alt = item.title;
+      img.loading = 'lazy';
+
+      const play = document.createElement('span');
+      play.className = 'vplay';
+      play.setAttribute('aria-hidden', 'true');
+
+      btn.append(img, play);
+      btn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}?autoplay=1&rel=0`;
+        iframe.title = item.title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.replaceChildren(iframe);
+      });
+      frame.appendChild(btn);
+
+      const body = document.createElement('div');
+      body.className = 'vbody';
+
+      const h3 = document.createElement('h3');
+      h3.className = 'vtitle';
+      h3.textContent = item.title;
+      body.appendChild(h3);
+
+      if (item.meta || item.duration) {
+        const meta = document.createElement('div');
+        meta.className = 'vmeta';
+        meta.textContent = item.meta || `Duration · ${item.duration}`;
+        body.appendChild(meta);
+      }
+
+      const link = document.createElement('a');
+      link.className = 'vlink';
+      link.href = isShort
+        ? `https://www.youtube.com/shorts/${encodeURIComponent(item.id)}`
+        : `https://www.youtube.com/watch?v=${encodeURIComponent(item.id)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Watch on YouTube →';
+      body.appendChild(link);
+
+      card.append(frame, body);
+      return card;
+    };
+
+    fetch('assets/data/videos.json')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.featured) {
+          const ft = document.getElementById('featured-title');
+          const fs = document.getElementById('featured-sub');
+          if (ft) ft.textContent = data.featured.title;
+          if (fs) fs.textContent = data.featured.subtitle || '';
+          featuredSlot.replaceChildren(makeCard(data.featured, false));
+        }
+        videosGrid.replaceChildren(...(data.videos || []).map((v) => makeCard(v, false)));
+        shortsGrid.replaceChildren(...(data.shorts || []).map((s) => makeCard(s, true)));
+      })
+      .catch(() => {
+        videosGrid.textContent = 'Videos could not be loaded right now. Visit our YouTube channel directly.';
+      });
+  }
 })();
