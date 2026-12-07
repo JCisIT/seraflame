@@ -571,7 +571,7 @@ footer {
 
 /* Videos page */
 .page-hero {
-  padding: 132px 0 64px;
+  padding: 108px 0 38px;
   text-align: center;
   background: radial-gradient(circle at top center, rgba(230, 190, 106, 0.12), transparent 62%);
 }
@@ -654,9 +654,10 @@ footer {
 }
 @media (max-width: 700px) {
   .video-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 460px) {
-  .shorts-grid { grid-template-columns: 1fr; }
+  .shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vcard.short .vbody { padding: 10px 11px 12px; gap: 4px; }
+  .vcard.short .vtitle { font-size: 13px; line-height: 1.3; }
+  .vcard.short .vlink { font-size: 10.5px; }
 }
 .vcard {
   background: var(--bg-soft);
