@@ -125,7 +125,7 @@
       btn.setAttribute('aria-label', `Play ${item.title}`);
 
       const img = document.createElement('img');
-      img.src = `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`;
+      img.src = item.poster || `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`;
       img.alt = item.title;
       img.loading = 'lazy';
 
@@ -177,6 +177,74 @@
     fetch('assets/data/videos.json')
       .then((r) => r.json())
       .then((data) => {
+        const latestSlot = document.getElementById('latest-slot');
+        const latestSetlist = document.getElementById('latest-setlist');
+        const latestShorts = document.getElementById('latest-shorts');
+        if (latestSlot && data.latestEvent) {
+          const ev = data.latestEvent;
+          const le = document.getElementById('latest-eyebrow');
+          const lt = document.getElementById('latest-title');
+          const ls = document.getElementById('latest-sub');
+          if (le && ev.eyebrow) le.textContent = ev.eyebrow;
+          if (lt && ev.title) lt.textContent = ev.title;
+          if (ls && ev.subtitle) ls.textContent = ev.subtitle;
+
+          if (ev.youtubeId) {
+            const card = makeCard({
+              id: ev.youtubeId,
+              title: ev.title,
+              meta: ev.statusLabel || 'Full Live Set',
+              poster: ev.poster,
+            }, false);
+            latestSlot.replaceChildren(card);
+          } else {
+            const card = document.createElement('article');
+            card.className = 'vcard';
+            const frame = document.createElement('div');
+            frame.className = 'vframe';
+            const img = document.createElement('img');
+            img.src = ev.poster || 'assets/img/goddess-2026-thumb.webp';
+            img.alt = ev.title;
+            frame.appendChild(img);
+            const body = document.createElement('div');
+            body.className = 'vbody status-banner';
+            const left = document.createElement('div');
+            const h3 = document.createElement('h3');
+            h3.className = 'vtitle';
+            h3.textContent = ev.title;
+            const meta = document.createElement('div');
+            meta.className = 'vmeta';
+            meta.textContent = ev.statusLabel || 'Coming soon on YouTube';
+            left.append(h3, meta);
+            const jump = document.createElement('a');
+            jump.className = 'btn btn-gold';
+            jump.href = '#seraphim-video';
+            jump.textContent = 'Watch Live Videos Below ↓';
+            body.append(left, jump);
+            card.append(frame, body);
+            latestSlot.replaceChildren(card);
+          }
+
+          if (latestSetlist && Array.isArray(ev.highlights) && ev.highlights.length) {
+            latestSetlist.replaceChildren(
+              ...ev.highlights.map((song, idx) => {
+                const chip = document.createElement('span');
+                chip.className = 'setlist-chip';
+                chip.textContent = idx === 0 ? song : `${idx}. ${song}`;
+                return chip;
+              })
+            );
+          }
+          if (latestShorts) {
+            const evShorts = Array.isArray(ev.shorts) ? ev.shorts : [];
+            if (evShorts.length) {
+              latestShorts.replaceChildren(...evShorts.map((s) => makeCard(s, true)));
+            } else {
+              latestShorts.classList.add('hidden');
+            }
+          }
+        }
+
         if (data.featured) {
           const ft = document.getElementById('featured-title');
           const fs = document.getElementById('featured-sub');
