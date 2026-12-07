@@ -5,8 +5,8 @@
     "title": "Live at the 2026 Goddess Crafts Fair",
     "subtitle": "Opening sacred sound ritual & 10-song live set in Sonoma County — Opening Prayer through Starseeds Rise.",
     "poster": "assets/img/goddess-2026-thumb.webp",
-    "youtubeId": "",
-    "statusLabel": "Premiering on YouTube · Full 1080p Set + 11 Highlights",
+    "youtubeId": "Tbp2OFna9Bo",
+    "statusLabel": "Full 1080p Live Concert · 13 Chapters · 45 min",
     "highlights": [
       "Opening Prayer",
       "Enter In the Circle",
@@ -20,12 +20,17 @@
       "Hummingbird Song",
       "Starseeds Rise"
     ],
-    "shorts": [],
-    "privatePendingShorts": [
-      { "id": "sD5y9sNQkE8", "title": "30s Highlight Reel — Goddess Crafts Fair" },
+    "shorts": [
+      { "id": "2U_mN6sghkk", "title": "60s Highlight Showcase" },
+      { "id": "sD5y9sNQkE8", "title": "30s Highlight Reel" },
       { "id": "IArwo3PCmCk", "title": "Sacred Harmonic Collaboration (Teaser)" },
+      { "id": "wY0elSE6IhQ", "title": "\"Seraphim\" Live (432 Hz)" },
       { "id": "ZMQ3u3WK9MA", "title": "Opening Prayer — Live" },
       { "id": "80I3DceZSgI", "title": "\"We All Come From The Goddess\" — Live" },
+      { "id": "Q-4_xype1CE", "title": "\"Violet Flame\" — Live" },
+      { "id": "QLrSUX17-24", "title": "\"One Voice\" — Live" },
+      { "id": "4oEBeCds3GQ", "title": "\"The Weavers\" — Live" },
+      { "id": "oa6Fa0oyXmw", "title": "\"Hummingbird Song\" — Live" },
       { "id": "XGb2qg-1CpM", "title": "\"Starseeds Rise\" — Live" }
     ]
   },
